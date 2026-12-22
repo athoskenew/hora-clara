@@ -1,0 +1,266 @@
+/*
+ * Cetrel Components — tokens de design (Cetrel + Clareira).
+ * Estrutura de painel do Cetrel com a personalidade "Clareira": lago (ação), sol (hoje/conquistas),
+ * erro gentil em tom de terra e paisagem pintada à mão nas ilustrações.
+ * Opcional: os componentes já têm esses valores como padrão. Sobrescreva por sistema em :root ou num container.
+ * Para o visual anterior (índigo), importe também themes/classic.css.
+ * Modo escuro (0.9): data-ct-theme="dark" na página (ou numa área) ou setTheme('dark' | 'auto'). Veja docs/tema-escuro.md.
+ */
+:root {
+  /* Tipografia */
+  --ct-font: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;            /* interface e texto */
+  --ct-font-display: "Space Grotesk", var(--ct-font);                            /* títulos de seção/cartão, números */
+  --ct-font-serif: Fraunces, Georgia, "Times New Roman", serif;                   /* título de página e perguntas em destaque */
+  --ct-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Neutros */
+  --ct-bg: #F5F6F8;          /* Névoa — fundo da página */
+  --ct-surface: #FFFFFF;     /* Nuvem — cartões */
+  --ct-surface-2: #F8FAFC;   /* Orvalho — células, blocos */
+  --ct-border: #E2E8F0;
+  --ct-border-soft: #F1F5F9;
+  --ct-fg: #0F172A;          /* Noite */
+  --ct-fg-body: #334155;
+  --ct-fg-muted: #475569;    /* Ardósia — nunca mais claro que isso em texto */
+  --ct-fg-faint: #94A3B8;
+  --ct-neutral-bg: #F1F5F9;
+  --ct-track: #EEF2F7;
+  --ct-border-strong: #CBD5E1;   /* bordas de campos, trilho do interruptor */
+  --ct-control-border: #94A3B8;  /* caixa de seleção, rádio, "adicionar" */
+  --ct-fg-disabled: #64748B;     /* texto de campo desativado */
+  --ct-fg-off: #CBD5E1;          /* dia indisponível no calendário */
+  --ct-knob: #FFFFFF;            /* botão do interruptor */
+  --ct-row-alt: #FCFCFD;         /* linha zebrada da tabela */
+  --ct-overlay-hover: rgb(15 23 42 / .06);   /* hover sobre superfície */
+  --ct-overlay-raise: rgb(255 255 255 / .6); /* hover sobre trilho */
+  --ct-overlay-shine: rgb(255 255 255 / .6); /* brilho do esqueleto */
+  --ct-on-solid: #FFFFFF;        /* texto/ícone sobre cor de estado sólida */
+  --ct-tooltip-bg: #0F172A;      /* leitura fixa do ct-area-chart */
+  --ct-tooltip-fg: #F8FAFC;
+  --ct-call-border: #F4B6D2;     /* chip de chamada (game) */
+  --ct-call-fg: #8A2F5B;
+
+  /* Lago — ação principal, links, foco */
+  --ct-accent: #34609C;
+  --ct-accent-soft: #EAF1F8;
+  --ct-accent-border: #C5D6E8;
+  --ct-accent-ink: #1C3A63;
+  --ct-accent-hover: #F7FAFD;
+  --ct-on-accent: #FFFFFF;
+  --ct-accent-on-dark: #A9C2D8;
+  --ct-accent-tint: rgb(52 96 156 / .12);
+  --ct-focus: 0 0 0 3px rgb(52 96 156 / .35);
+
+  /* Sol — "hoje", conquistas, sequência */
+  --ct-sun: #E9B949;
+  --ct-sun-soft: #FDF6E3;
+  --ct-sun-border: #F1D99A;
+  --ct-sun-ink: #7A4E0E;
+
+  /* Estados (sempre com ícone + texto). Erro gentil: terra, nunca vermelho. */
+  --ct-success: #10B981;   --ct-success-fg: #065F46; --ct-success-bg: #D1FAE5; --ct-success-border: #6EE7B7;
+  --ct-warning: #E9B949;   --ct-warning-fg: #7A4E0E; --ct-warning-bg: #FDF6E3; --ct-warning-border: #F1D99A;
+  --ct-orange: #EA580C;    --ct-orange-fg: #C2410C;  --ct-orange-bg: #FFF7ED;  --ct-orange-border: #FDBA74;
+  --ct-danger: #B0623F;    --ct-danger-fg: #7C2D12;  --ct-danger-bg: #FFF7ED;  --ct-danger-border: #FDBA74;
+  --ct-premium: #7C3AED;   --ct-premium-fg: #5B21B6; --ct-premium-bg: #EDE9FE; --ct-premium-border: #C4B5FD;
+
+
+  /* Formas */
+  --ct-radius-cell: 6px;
+  --ct-radius-icon: 10px;
+  --ct-radius: 14px;
+  --ct-radius-lg: 18px;
+  --ct-shadow-float: 0 18px 40px -12px rgb(15 23 42 / .28), 0 2px 6px rgb(15 23 42 / .08);
+  --ct-motion: 120ms;
+
+  /* Dica flutuante (escura por padrão no desktop) */
+  --ct-tip-width: 340px;
+  --ct-tip-radius: 16px;
+  --ct-tip-offset: 16px;
+  --ct-tip-follow-ms: 110ms;
+
+  /* Game components (0.7) — cena escura e volume do que se aperta (veja docs/game.md) */
+  --ct-scene-1: #1E3A5F;      /* brilho do centro (Lago profundo) */
+  --ct-scene-2: #14243F;      /* meio */
+  --ct-scene-3: #0F172A;      /* borda (Noite) */
+  --ct-scene-fg: #F8FAFC;     /* texto sobre a cena */
+  --ct-scene-muted: #CBD5E1;  /* texto secundário sobre a cena */
+  --ct-scene-line: rgb(203 213 225 / .18);
+  --ct-scene-glass: rgb(15 23 42 / .55);
+  --ct-orb-empty: #64748B;    /* área vazia da esfera */
+  --ct-depth: 3px;            /* volume: borda inferior sólida, sem desfoque */
+  --ct-depth-accent: #1C3A63;
+  --ct-depth-soft: #A9C2D8;
+  --ct-depth-neutral: #CBD5E1;
+  --ct-depth-scene: #94A3B8;  /* peças claras sobre a cena */
+  --ct-depth-sun: #E9B949;
+  --ct-depth-success: #34D399;
+  --ct-depth-danger: #F59E6B;
+  /* Núcleo (ct-orb variant="core", 0.8): vidro, energia, latão e as chamadas */
+  --ct-core-glass: #163B4D;   /* o corpo de vidro */
+  --ct-core-energy: #7FE3F5;  /* raios, runas dos anéis, caminho da resposta */
+  --ct-core-brass: #C99A45;   /* anéis de latão (as camadas) */
+  --ct-core-amber: #F0B24A;   /* a esfera de dentro */
+  --ct-core-call: #E0559B;    /* uma capacidade chamando outra */
+  --ct-core-rim: #A77BF0;     /* a borda iridescente */
+  --ct-core-refuse: #E08A4A;  /* rachaduras em Terra quando não sabe */
+
+  /* Tabela e aviso */
+  --ct-table-head: #0F172A;
+  --ct-toast-bg: #0F172A;
+  --ct-toast-fg: #F8FAFC;
+
+  /* Gráficos — tudo editável (veja docs/graficos.md › Personalizar estilos) */
+  --ct-series-1: #34609C;  /* lago */
+  --ct-series-2: #E07B39;  /* entardecer */
+  --ct-series-3: #C95D8E;  /* flor */
+  --ct-series-4: #4E9BC9;  /* céu */
+  --ct-series-5: #D9A21B;  /* trigo maduro */
+  --ct-series-6: #8E6BBF;  /* lavanda */
+  --ct-series-7: #B0623F;  /* telha */
+  --ct-series-8: #8A5A9E;  /* ameixa */
+  --ct-series-9: #4F9A86;  /* sálvia (0.7) */
+  --ct-chart-highlight: #E9B949;   /* "hoje" / destaque */
+  --ct-chart-up: #34609C;          /* cascata: aumento */
+  --ct-chart-down: #B0623F;        /* cascata: redução */
+  --ct-chart-total: #475569;       /* cascata: total */
+  --ct-chart-seq-from: #EAF1F8;    /* rampa sequencial: claro */
+  --ct-chart-seq-to: #1C3A63;      /* rampa sequencial: escuro */
+  --ct-chart-spark: #94A3B8;       /* minigráfico do KPI */
+  --ct-chart-grid: #E8ECF1;
+  --ct-chart-axis: #CBD5E1;
+  --ct-chart-bar-size: 24px;       /* espessura máxima da barra */
+  --ct-chart-bar-radius: 4px;      /* ponta arredondada */
+  --ct-chart-gap: 2px;             /* espaço entre segmentos/barras vizinhas */
+  --ct-chart-line-width: 2px;
+  --ct-chart-marker-size: 8px;     /* diâmetro dos pontos */
+  --ct-chart-area-opacity: .1;
+  --ct-chart-font: var(--ct-font);
+  --ct-chart-value-font: var(--ct-font-display);
+  color-scheme: light;
+}
+
+/*
+ * Modo escuro — inspirado no tema escuro das IDEs JetBrains (New UI / Darcula) e no Sublime Text.
+ * Editor #1E1F22, painéis #2B2D30, bordas #393B40, texto #DFE1E5, ação em azul JetBrains,
+ * realce de código Darcula e paleta de gráficos clareada para ler bem no escuro.
+ * Ativa com data-ct-theme="dark" (página ou área) ou .ct-theme-dark; setTheme('auto') segue o sistema.
+ * As peças do game (cena) já são escuras e não mudam.
+ */
+[data-ct-theme="dark"], .ct-theme-dark {
+  color-scheme: dark;
+
+  --ct-bg: #1E1F22;
+  --ct-surface: #2B2D30;
+  --ct-surface-2: #1E1F22;
+  --ct-border: #393B40;
+  --ct-border-soft: #313338;
+  --ct-fg: #DFE1E5;
+  --ct-fg-body: #C4C7CE;
+  --ct-fg-muted: #9A9EA6;
+  --ct-fg-faint: #6F737A;
+  --ct-neutral-bg: #393B40;
+  --ct-track: #393B40;
+  --ct-border-strong: #4E5157;
+  --ct-control-border: #6F737A;
+  --ct-fg-disabled: #6F737A;
+  --ct-fg-off: #55585E;
+  --ct-knob: #DFE1E5;
+  --ct-row-alt: #2E3034;
+  --ct-overlay-hover: rgb(255 255 255 / .07);
+  --ct-overlay-raise: rgb(255 255 255 / .08);
+  --ct-overlay-shine: rgb(255 255 255 / .07);
+  --ct-on-solid: #1E1F22;
+  --ct-tooltip-bg: #3C3F44;
+  --ct-tooltip-fg: #DFE1E5;
+  --ct-call-border: #7A3A5C;
+  --ct-call-fg: #F0A6CB;
+
+  --ct-accent: #4C84F2;
+  --ct-accent-soft: #25314A;
+  --ct-accent-border: #3A5689;
+  --ct-accent-ink: #AFC8F7;
+  --ct-accent-hover: #2E3340;
+  --ct-on-accent: #FFFFFF;
+  --ct-accent-tint: rgb(76 132 242 / .18);
+  --ct-focus: 0 0 0 3px rgb(76 132 242 / .5);
+
+  --ct-sun: #E5B455;
+  --ct-sun-soft: #3A3221;
+  --ct-sun-border: #6E5626;
+  --ct-sun-ink: #EDCB7C;
+
+  --ct-success: #5FB865;   --ct-success-fg: #8BD5A8; --ct-success-bg: #1E3328; --ct-success-border: #2F6A4A;
+  --ct-warning: #E5B455;   --ct-warning-fg: #EDCB7C; --ct-warning-bg: #3A3221; --ct-warning-border: #6E5626;
+  --ct-orange: #E08855;    --ct-orange-fg: #F0A878;  --ct-orange-bg: #3A281E;  --ct-orange-border: #7A4A2E;
+  --ct-danger: #D9825B;    --ct-danger-fg: #F3A585;  --ct-danger-bg: #3B2623;  --ct-danger-border: #7C4130;
+  --ct-premium: #A98BF0;   --ct-premium-fg: #C9B5F7; --ct-premium-bg: #2F2944; --ct-premium-border: #5A4A8A;
+
+  --ct-shadow-float: 0 18px 40px -12px rgb(0 0 0 / .6), 0 2px 6px rgb(0 0 0 / .3);
+
+  --ct-depth-accent: #2A55B0;
+  --ct-depth-soft: #1B2436;
+  --ct-depth-neutral: #18191C;
+  --ct-depth-sun: #9C7426;
+  --ct-depth-success: #2F6A4A;
+  --ct-depth-danger: #7C4130;
+
+  --ct-table-head: #3C3F44;
+  --ct-table-zebra: #2E3034;
+  --ct-toast-bg: #3C3F44;
+  --ct-toast-fg: #DFE1E5;
+  --ct-chat-bg: #1E1F22;
+  --ct-prompt-drop: rgb(37 49 74 / .94);
+  --ct-tour-bg: #3C3F44;
+  --ct-tour-fg: #DFE1E5;
+  --ct-tour-muted: #B4B8C0;
+  --ct-tour-line: #5A5D63;
+  --ct-tour-dot: #5A5D63;
+  --ct-chart-weekend: #26282B;
+  --ct-chart-dep: #6F737A;
+
+  /* Código: Darcula (JetBrains) — vale para o bloco normal e para o escuro */
+  --ct-code-keyword: #CF8E6D;   --ct-code-dark-keyword: #CF8E6D;
+  --ct-code-string: #6AAB73;    --ct-code-dark-string: #6AAB73;
+  --ct-code-number: #2AACB8;    --ct-code-dark-number: #2AACB8;
+  --ct-code-comment: #7A7E85;   --ct-code-dark-comment: #7A7E85;
+  --ct-code-function: #56A8F5;  --ct-code-dark-function: #56A8F5;
+  --ct-code-builtin: #C77DBB;   --ct-code-dark-builtin: #C77DBB;
+  --ct-code-property: #C77DBB;  --ct-code-dark-property: #C77DBB;
+  --ct-code-tag: #D5B778;       --ct-code-dark-tag: #D5B778;
+  --ct-code-attr: #BABABA;      --ct-code-dark-attr: #BABABA;
+  --ct-code-punctuation: #BCBEC4; --ct-code-dark-punctuation: #BCBEC4;
+  --ct-code-gutter: #4B5059;    --ct-code-dark-gutter: #6F737A;
+  --ct-code-highlight: #26282E;  --ct-code-dark-highlight: #26282E;
+  --ct-code-dark-bg: #1E1F22;
+  --ct-code-dark-bar: #2B2D30;
+  --ct-code-dark-border: #393B40;
+  --ct-code-dark-fg: #BCBEC4;
+  --ct-code-dark-muted: #9A9EA6;
+  --ct-code-dark-chip-bg: rgb(76 132 242 / .14);
+  --ct-code-dark-chip-border: rgb(76 132 242 / .35);
+  --ct-code-dark-chip-fg: #AFC8F7;
+  --ct-code-dark-success: #8BD5A8;
+  --ct-code-dark-success-bg: rgb(95 184 101 / .16);
+
+  /* Gráficos: mesma família de cores, mais clara para o fundo escuro */
+  --ct-series-1: #6B9BF5;
+  --ct-series-2: #F09A5C;
+  --ct-series-3: #E07AAE;
+  --ct-series-4: #5FB3E0;
+  --ct-series-5: #E5B455;
+  --ct-series-6: #A98BE0;
+  --ct-series-7: #D9825B;
+  --ct-series-8: #C28BD6;
+  --ct-series-9: #6FC2A6;
+  --ct-chart-highlight: #E5B455;
+  --ct-chart-up: #6B9BF5;
+  --ct-chart-down: #D9825B;
+  --ct-chart-total: #9A9EA6;
+  --ct-chart-seq-from: #25314A;
+  --ct-chart-seq-to: #AFC8F7;
+  --ct-chart-spark: #6F737A;
+  --ct-chart-grid: #35373C;
+  --ct-chart-axis: #4E5157;
+}
+[data-ct-theme="dark"] ::selection, .ct-theme-dark ::selection { background: #214283; color: #FFFFFF; }
