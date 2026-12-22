@@ -1,0 +1,6 @@
+/* Hora Clara 2.0.0 — só o que esta ferramenta tem de próprio; o comum está em kit.css. */
+.line-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 36px; margin-bottom: 6px; }
+.line-head .group-title { margin: 0; }
+
+.dur-row { display: grid; grid-template-columns: auto 1fr auto; gap: 8px; align-items: center; }
+.dur-row ct-segmented { width: 104px; }

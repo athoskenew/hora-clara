@@ -1,19 +1,30 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-kit="hora">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Calculadora de Horas Trabalhadas e Banco de Horas | Hora Clara</title>
   <meta name="description" content="Calcule jornada líquida com intervalo, some ou subtraia períodos e confira um saldo informativo de horas no navegador.">
   <meta name="robots" content="index,follow">
-  <link rel="canonical" href="https://hora.191-252-92-53.sslip.io/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:title" content="Calculadora de Horas Trabalhadas e Banco de Horas | Hora Clara">
   <meta property="og:description" content="Calcule jornada líquida com intervalo, some ou subtraia períodos e confira um saldo informativo de horas no navegador.">
   <meta property="og:url" content="https://hora.191-252-92-53.sslip.io/">
-  <link rel="stylesheet" href="/cetrel/tokens.css">
-  <link rel="stylesheet" href="/style.css">
+  <link rel="canonical" href="https://hora.191-252-92-53.sslip.io/">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FFFFFF">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#2B2D30">
+  <meta name="generator" content="Kit Claro 2.0.0">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <script>(function(){var d=document.documentElement,m;try{m=localStorage.getItem('ct-theme')||localStorage.getItem('porcento-theme')||localStorage.getItem('recibo-theme')}catch(e){}if(m!=='light'&&m!=='dark'){m=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.dataset.ctThemeMode='auto'}else d.dataset.ctThemeMode=m;d.dataset.ctTheme=m})()</script>
+  <link rel="stylesheet" href="/cetrel/tokens.css?v=2.0.0">
+  <link rel="stylesheet" href="/kit.css?v=2.0.0">
+  <link rel="stylesheet" href="/app.css?v=2.0.0">
+  <script src="/cetrel/cetrel.js?v=2.0.0" defer></script>
+  <script src="/kit.js?v=2.0.0" defer></script>
+  <script src="/visual.js?v=2.0.0" defer></script>
+  <script src="/app.js?v=2.0.0" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -29,164 +40,52 @@
   </script>
 </head>
 <body>
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand" href="/">
-        <span class="brand-mark" aria-hidden="true">h</span>
-        <span>Hora Clara</span>
-      </a>
-      <nav aria-label="Navegação principal">
-        <a class="nav-link" href="/#guias">Guias</a>
-      </nav>
-    </div>
-  </header>
-  <main class="wrap">
-    <section class="hero">
-      <h1>Calculadora de horas trabalhadas e banco de horas</h1>
-      <p class="lead">Calcule tempo líquido, some durações e confira saldo informativo.</p>
-    </section>
-
-    <div id="calculadora" class="tabs" role="group" aria-label="Modo de cálculo">
-      <button type="button" id="tab-jornada" class="tab-btn" aria-pressed="true">Jornada</button>
-      <button type="button" id="tab-somar" class="tab-btn" aria-pressed="false">Somar/subtrair</button>
-      <button type="button" id="tab-banco" class="tab-btn" aria-pressed="false">Banco de horas</button>
-    </div>
-
-    <section class="calc-layout" aria-label="Calculadora Hora Clara">
-      <form class="card" onsubmit="return false;" novalidate>
-        <div id="sec-jornada">
-          <fieldset>
-            <legend class="sr-only">Horários do turno</legend>
-            <div class="field-row">
-              <div class="field">
-                <label for="j-entrada">Entrada (HH:MM)</label>
-                <input id="j-entrada" type="text" inputmode="numeric" autocomplete="off" placeholder="08:15" aria-describedby="err-j-entrada">
-                <span id="err-j-entrada" class="field-err"></span>
-              </div>
-              <div class="field">
-                <label for="j-saida">Saída (HH:MM)</label>
-                <input id="j-saida" type="text" inputmode="numeric" autocomplete="off" placeholder="17:45" aria-describedby="err-j-saida">
-                <span id="err-j-saida" class="field-err"></span>
-              </div>
-            </div>
-            <label class="check-row" for="j-noturno">
-              <input id="j-noturno" type="checkbox">
-              <span>A saída é no dia seguinte (turno noturno)</span>
-            </label>
-          </fieldset>
-
-          <fieldset>
-            <legend class="sub-legend">Pausa opcional (ex.: almoço)</legend>
-            <div class="field-row">
-              <div class="field">
-                <label for="j-pini">Início da pausa (HH:MM)</label>
-                <input id="j-pini" type="text" inputmode="numeric" autocomplete="off" placeholder="12:00" aria-describedby="err-j-pini">
-                <span id="err-j-pini" class="field-err"></span>
-              </div>
-              <div class="field">
-                <label for="j-pfim">Fim da pausa (HH:MM)</label>
-                <input id="j-pfim" type="text" inputmode="numeric" autocomplete="off" placeholder="13:00" aria-describedby="err-j-pfim">
-                <span id="err-j-pfim" class="field-err"></span>
-              </div>
-            </div>
-          </fieldset>
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+<header class="top no-print"><div class="wrap">
+  <a class="brand" href="/"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3.500 2"/></svg></span><span>Hora Clara</span></a>
+  <nav aria-label="Principal"><a href="#guias">Guias</a><ct-theme-toggle></ct-theme-toggle></nav>
+</div></header>
+<main id="conteudo" class="wrap">
+<div class="intro"><h1>Calculadora de horas trabalhadas e banco de horas</h1><p>Calcule tempo líquido, some durações e confira saldo informativo.</p></div>
+<section id="calculadora" class="bench" aria-label="Calculadora Hora Clara">
+  <div class="bench-mode"><ct-segmented id="modo" raised value="jornada" label="Modo de cálculo"><option value="jornada">Jornada</option><option value="somar">Somar</option><option value="banco">Banco de horas</option></ct-segmented></div>
+  <div class="split">
+    <form class="form" onsubmit="return false;" novalidate>
+      <div id="sec-jornada">
+        <fieldset><legend class="sr-only">Horários do turno</legend><div class="row2">
+          <ct-field id="j-entrada" label="Entrada" inputmode="numeric" autocomplete="off" placeholder="08:15" data-clock></ct-field>
+          <ct-field id="j-saida" label="Saída" inputmode="numeric" autocomplete="off" placeholder="17:45" data-clock></ct-field>
         </div>
-
-        <div id="sec-somar" hidden>
-          <fieldset>
-            <legend class="sr-only">Durações para somar ou subtrair</legend>
-            <div id="somar-wrap"></div>
-            <div class="actions">
-              <button type="button" id="add-somar" class="btn">+ Adicionar linha</button>
-            </div>
-          </fieldset>
-        </div>
-
-        <div id="sec-banco" hidden>
-          <fieldset>
-            <legend class="sr-only">Saldo informativo de banco de horas</legend>
-            <div class="field">
-              <label for="b-saldo">Saldo anterior opcional (+HH:MM ou −HH:MM)</label>
-              <input id="b-saldo" type="text" inputmode="text" autocomplete="off" placeholder="Ex.: +01:15 (vazio = 00:00)" aria-describedby="err-b-saldo">
-              <span id="err-b-saldo" class="field-err"></span>
-            </div>
-            <div id="banco-wrap"></div>
-            <div class="actions">
-              <button type="button" id="add-banco" class="btn">+ Adicionar período</button>
-            </div>
-          </fieldset>
-        </div>
-
-        <div class="actions">
-          <button type="button" id="btn-exemplo" class="btn btn-primary">Carregar exemplo</button>
-          <button type="button" id="btn-limpar" class="btn">Limpar</button>
-        </div>
-      </form>
-
-      <aside id="resultado" class="result-card" aria-live="polite">
-        <h2 class="result-title">Resultado — Jornada</h2>
-        <p class="empty-msg">Informe entrada e saída (HH:MM) para calcular o tempo líquido do turno.</p>
-      </aside>
-    </section>
-
-    <section class="info-section">
-      <h2>Como funciona a conta</h2>
-      <p>Para calcular o tempo líquido de uma jornada, encontre a diferença entre saída e entrada e subtraia as pausas informadas. Para somar períodos, converta cada duração em minutos; para estimar um saldo, some as diferenças entre horas trabalhadas e previstas.</p>
-    </section>
-
-    <section id="guias" class="info-section">
-      <h2>Guias práticos sobre cálculo de horas</h2>
-      <ul class="guides-grid">
-        <li>
-          <a class="guide-link" href="/como-calcular-horas-trabalhadas-no-dia/">
-            <strong>Como calcular horas trabalhadas no dia</strong>
-            <span>Diferença entre entrada e saída, pausa informada e turno noturno.</span>
-          </a>
-        </li>
-        <li>
-          <a class="guide-link" href="/como-calcular-intervalo-de-almoco-e-horas-liquidas/">
-            <strong>Intervalo de almoço e horas líquidas</strong>
-            <span>Duração da pausa em minutos e diferença entre tempo bruto e líquido.</span>
-          </a>
-        </li>
-        <li>
-          <a class="guide-link" href="/como-somar-e-subtrair-horas-trabalhadas/">
-            <strong>Como somar e subtrair horas trabalhadas</strong>
-            <span>Conversão em minutos e diferença entre HH:MM e horas decimais.</span>
-          </a>
-        </li>
-        <li>
-          <a class="guide-link" href="/como-calcular-banco-de-horas/">
-            <strong>Como calcular banco de horas</strong>
-            <span>Saldo anterior, créditos e débitos diários em conta aritmética.</span>
-          </a>
-        </li>
-      </ul>
-    </section>
-
-    <div class="privacy-box">
-      Os cálculos são feitos neste navegador e os horários digitados não são enviados pelo código da calculadora. O servidor ou provedor de hospedagem ainda pode registrar dados técnicos da requisição conforme sua política.
+        <ct-checkbox id="j-noturno" style="margin-top:8px">A saída é no dia seguinte (turno noturno)</ct-checkbox></fieldset>
+        <fieldset style="margin-top:14px"><legend class="group-title">Pausa (opcional)</legend><div class="row2">
+          <ct-field id="j-pini" label="Início da pausa" inputmode="numeric" autocomplete="off" placeholder="12:00" data-clock></ct-field>
+          <ct-field id="j-pfim" label="Fim da pausa" inputmode="numeric" autocomplete="off" placeholder="13:00" data-clock></ct-field>
+        </div></fieldset>
+      </div>
+      <div id="sec-somar" hidden><fieldset><legend class="sr-only">Durações para somar ou subtrair</legend>
+        <div id="somar-wrap" class="stack" style="gap:12px"></div>
+        <div class="actions" style="margin-top:14px"><ct-button id="add-somar" variant="dashed" size="sm" icon="plus">Adicionar linha</ct-button></div>
+      </fieldset></div>
+      <div id="sec-banco" hidden><fieldset><legend class="sr-only">Saldo informativo de banco de horas</legend>
+        <ct-field id="b-saldo" label="Saldo anterior (opcional)" inputmode="text" autocomplete="off" placeholder="Ex.: +01:15" data-clock help="Use + ou − na frente. Vazio vale 00:00."></ct-field>
+        <div id="banco-wrap" class="stack" style="margin-top:18px"></div>
+        <div class="actions" style="margin-top:14px"><ct-button id="add-banco" variant="dashed" size="sm" icon="plus">Adicionar período</ct-button></div>
+      </fieldset></div>
+      <p class="hint">Digite só os números: 0815 vira 08:15.</p>
+      <div class="actions"><ct-button id="btn-exemplo" variant="primary" raised icon="play">Carregar exemplo</ct-button><ct-button id="btn-limpar" variant="ghost" >Limpar</ct-button></div>
+    </form>
+    <div class="out" data-peek>
+      <div class="fig" id="fig" aria-hidden="true"></div>
+      <div id="resultado" class="stack" style="gap:14px" aria-live="polite">
+        <h2 class="ans-label">Resultado — Jornada</h2>
+        <p class="ans-note">Informe entrada e saída (HH:MM) para calcular o tempo líquido do turno.</p>
+      </div>
     </div>
-  </main>
-  <footer>
-    <section class="kc-more no-print" aria-label="Mais ferramentas do dia a dia">
-      <h2 class="kc-more__title">Mais ferramentas do dia a dia</h2>
-      <p class="kc-more__lead">Conheça o catálogo completo de utilitários:</p>
-      <nav class="kc-more__links" aria-label="Catálogo Kit Claro">
-        <a class="kc-more__all" href="https://kitclaro.191-252-92-53.sslip.io/">Ver todas as ferramentas</a>
-      </nav>
-    </section>
-    <div class="footer__inner">
-      <span>Hora Clara — Cálculo informativo no navegador</span>
-      <nav class="footer__links" aria-label="Guias da Hora Clara">
-        <a href="/">Calculadora</a>
-        <a href="/como-calcular-horas-trabalhadas-no-dia/">Horas no dia</a>
-        <a href="/como-calcular-intervalo-de-almoco-e-horas-liquidas/">Intervalo de almoço</a>
-        <a href="/como-somar-e-subtrair-horas-trabalhadas/">Somar e subtrair</a>
-        <a href="/como-calcular-banco-de-horas/">Banco de horas</a>
-      </nav>
-    </div>
-  </footer>
-  <script src="/app.js" defer></script>
+  </div>
+</section>
+<p class="foot-note">Os cálculos são feitos neste navegador e os horários digitados não são enviados pelo código da calculadora. O servidor ou provedor de hospedagem ainda pode registrar dados técnicos da requisição conforme sua política.</p>
+<section class="sec"><h2>Como funciona a conta</h2><p>Para calcular o tempo líquido de uma jornada, encontre a diferença entre saída e entrada e subtraia as pausas informadas. Para somar períodos, converta cada duração em minutos; para estimar um saldo, some as diferenças entre horas trabalhadas e previstas.</p></section><section class="sec no-print" id="guias" aria-labelledby="guias-t"><h2 id="guias-t">Guias práticos sobre cálculo de horas</h2><div class="guides"><a href="/como-calcular-horas-trabalhadas-no-dia/"><strong>Como calcular horas trabalhadas no dia</strong><span>Diferença entre entrada e saída, pausa informada e turno noturno.</span></a><a href="/como-calcular-intervalo-de-almoco-e-horas-liquidas/"><strong>Intervalo de almoço e horas líquidas</strong><span>Duração da pausa em minutos e diferença entre tempo bruto e líquido.</span></a><a href="/como-somar-e-subtrair-horas-trabalhadas/"><strong>Como somar e subtrair horas trabalhadas</strong><span>Conversão em minutos e diferença entre HH:MM e horas decimais.</span></a><a href="/como-calcular-banco-de-horas/"><strong>Como calcular banco de horas</strong><span>Saldo anterior, créditos e débitos diários em conta aritmética.</span></a></div></section>
+</main>
+<footer class="bottom no-print"><div class="wrap"><section aria-label="Mais ferramentas do dia a dia"><h2>Mais ferramentas do dia a dia</h2><nav class="more" aria-label="Ferramentas relacionadas"><a class="all" href="https://kitclaro.191-252-92-53.sslip.io/">Ver todas as ferramentas</a></nav></section><div class="fine"><span>Hora Clara — Cálculo informativo no navegador</span><nav aria-label="Links úteis"><a href="/">Calculadora</a><a href="/como-calcular-horas-trabalhadas-no-dia/">Horas no dia</a><a href="/como-calcular-intervalo-de-almoco-e-horas-liquidas/">Intervalo de almoço</a><a href="/como-somar-e-subtrair-horas-trabalhadas/">Somar e subtrair</a><a href="/como-calcular-banco-de-horas/">Banco de horas</a></nav></div></div></footer>
 </body>
 </html>

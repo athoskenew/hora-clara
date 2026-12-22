@@ -204,11 +204,7 @@
     dias: [{ trab: '', prev: '' }]
   };
 
-  var tabBtns = {
-    jornada: document.getElementById('tab-jornada'),
-    somar: document.getElementById('tab-somar'),
-    banco: document.getElementById('tab-banco')
-  };
+  var modo = document.getElementById('modo');
   var secs = {
     jornada: document.getElementById('sec-jornada'),
     somar: document.getElementById('sec-somar'),
@@ -220,21 +216,11 @@
   var btnAddSomar = document.getElementById('add-somar');
   var btnAddBanco = document.getElementById('add-banco');
 
-  function clearErrors() {
-    var errs = document.querySelectorAll('.field-err');
-    for (var i = 0; i < errs.length; i++) errs[i].textContent = '';
-    var invs = document.querySelectorAll('input[aria-invalid="true"]');
-    for (var j = 0; j < invs.length; j++) invs[j].removeAttribute('aria-invalid');
-  }
-
+  /* Só mexe no campo que mudou de estado, para o texto de erro não piscar. */
   function showErrors(errors) {
-    for (var i = 0; i < errors.length; i++) {
-      var e = errors[i];
-      var errEl = document.getElementById('err-' + e.field);
-      var inpEl = document.getElementById(e.field);
-      if (errEl) errEl.textContent = e.msg;
-      if (inpEl) inpEl.setAttribute('aria-invalid', 'true');
-    }
+    var bad = {};
+    errors.forEach(function (e) { bad[e.field] = e.msg; });
+    document.querySelectorAll('.form ct-field').forEach(function (el) { Kit.error(el, bad[el.id] || ''); });
   }
 
   function renderSomarRows() {
@@ -242,46 +228,22 @@
     state.linhas.forEach(function (ln, idx) {
       var row = document.createElement('div');
       row.className = 'dur-row';
-
-      var fSign = document.createElement('div');
-      fSign.className = 'field';
-      fSign.innerHTML = '<label for="s-sign-' + idx + '">Sinal</label><select id="s-sign-' + idx + '"><option value="+">+</option><option value="-">−</option></select>';
-      var sel = fSign.querySelector('select');
-      sel.value = ln.sign;
-      sel.addEventListener('change', function () { state.linhas[idx].sign = sel.value; renderResult(); });
-
-      var fVal = document.createElement('div');
-      fVal.className = 'field';
-      fVal.innerHTML =
-        '<label for="s-val-' + idx + '">Duração ' + (idx + 1) + ' (HH:MM)</label>' +
-        '<input id="s-val-' + idx + '" type="text" inputmode="numeric" autocomplete="off" placeholder="Ex.: 08:35" aria-describedby="err-s-val-' + idx + '">' +
-        '<span id="err-s-val-' + idx + '" class="field-err"></span>';
-      var inp = fVal.querySelector('input');
+      row.innerHTML =
+        '<ct-segmented value="' + ln.sign + '" label="Somar ou subtrair a linha ' + (idx + 1) + '"><option value="+">+</option><option value="-">−</option></ct-segmented>' +
+        '<ct-field id="s-val-' + idx + '" aria-label="Duração ' + (idx + 1) + ' em horas e minutos" data-clock inputmode="numeric" placeholder="Ex.: 08:35"></ct-field>' +
+        (state.linhas.length > 1 ? '<ct-button icon-only icon="trash" label="Remover linha ' + (idx + 1) + '"></ct-button>' : '');
+      somarWrap.appendChild(row); // antes de preencher: o ct-field só passa a existir quando entra na página
+      var sel = row.querySelector('ct-segmented');
+      var inp = row.querySelector('ct-field');
       inp.value = ln.val;
+      sel.addEventListener('change', function () { state.linhas[idx].sign = sel.value; renderResult(); });
       inp.addEventListener('input', function () { state.linhas[idx].val = inp.value; renderResult(); });
-
-      row.appendChild(fSign);
-      row.appendChild(fVal);
-
-      if (state.linhas.length > 1) {
-        var rm = document.createElement('button');
-        rm.type = 'button';
-        rm.className = 'btn-remove';
-        rm.style.marginBottom = '8px';
-        rm.setAttribute('aria-label', 'Remover linha ' + (idx + 1));
-        rm.textContent = 'Remover';
-        rm.addEventListener('click', function () {
-          state.linhas.splice(idx, 1);
-          renderSomarRows();
-          renderResult();
-        });
-        row.appendChild(rm);
-      } else {
-        var sp = document.createElement('span');
-        row.appendChild(sp);
-      }
-
-      somarWrap.appendChild(row);
+      var rm = row.querySelector('ct-button');
+      if (rm) rm.addEventListener('click', function () {
+        state.linhas.splice(idx, 1);
+        renderSomarRows();
+        renderResult();
+      });
     });
     btnAddSomar.hidden = state.linhas.length >= MAX_SOMAR;
   }
@@ -290,107 +252,81 @@
     bancoWrap.innerHTML = '';
     state.dias.forEach(function (d, idx) {
       var box = document.createElement('div');
-      box.className = 'banco-row';
-      var head = document.createElement('div');
-      head.className = 'banco-head';
-      head.innerHTML = '<span>Período ' + (idx + 1) + '</span>';
-      if (state.dias.length > 1) {
-        var rm = document.createElement('button');
-        rm.type = 'button';
-        rm.className = 'btn-remove';
-        rm.textContent = 'Remover período ' + (idx + 1);
-        rm.addEventListener('click', function () {
-          state.dias.splice(idx, 1);
-          renderBancoRows();
-          renderResult();
-        });
-        head.appendChild(rm);
-      }
-      box.appendChild(head);
-
-      var row = document.createElement('div');
-      row.className = 'field-row';
-
-      var fT = document.createElement('div');
-      fT.className = 'field';
-      fT.innerHTML =
-        '<label for="b-trab-' + idx + '">Trabalhadas (HH:MM)</label>' +
-        '<input id="b-trab-' + idx + '" type="text" inputmode="numeric" autocomplete="off" placeholder="Ex.: 08:30" aria-describedby="err-b-trab-' + idx + '">' +
-        '<span id="err-b-trab-' + idx + '" class="field-err"></span>';
-      var iT = fT.querySelector('input');
-      iT.value = d.trab;
-      iT.addEventListener('input', function () { state.dias[idx].trab = iT.value; renderResult(); });
-
-      var fP = document.createElement('div');
-      fP.className = 'field';
-      fP.innerHTML =
-        '<label for="b-prev-' + idx + '">Prevista (HH:MM)</label>' +
-        '<input id="b-prev-' + idx + '" type="text" inputmode="numeric" autocomplete="off" placeholder="Ex.: 08:00" aria-describedby="err-b-prev-' + idx + '">' +
-        '<span id="err-b-prev-' + idx + '" class="field-err"></span>';
-      var iP = fP.querySelector('input');
-      iP.value = d.prev;
-      iP.addEventListener('input', function () { state.dias[idx].prev = iP.value; renderResult(); });
-
-      row.appendChild(fT);
-      row.appendChild(fP);
-      box.appendChild(row);
-      bancoWrap.appendChild(box);
+      box.innerHTML =
+        '<div class="line-head"><span class="group-title">Período ' + (idx + 1) + '</span>' +
+        (state.dias.length > 1 ? '<ct-button icon-only size="sm" icon="trash" label="Remover período ' + (idx + 1) + '"></ct-button>' : '') + '</div>' +
+        '<div class="row2"><ct-field id="b-trab-' + idx + '" label="Trabalhadas" data-clock inputmode="numeric" placeholder="Ex.: 08:30"></ct-field>' +
+        '<ct-field id="b-prev-' + idx + '" label="Previstas" data-clock inputmode="numeric" placeholder="Ex.: 08:00"></ct-field></div>';
+      bancoWrap.appendChild(box); // antes de preencher: o ct-field só passa a existir quando entra na página
+      var fs = box.querySelectorAll('ct-field');
+      fs[0].value = d.trab;
+      fs[1].value = d.prev;
+      fs[0].addEventListener('input', function () { state.dias[idx].trab = fs[0].value; renderResult(); });
+      fs[1].addEventListener('input', function () { state.dias[idx].prev = fs[1].value; renderResult(); });
+      var rm = box.querySelector('ct-button');
+      if (rm) rm.addEventListener('click', function () {
+        state.dias.splice(idx, 1);
+        renderBancoRows();
+        renderResult();
+      });
     });
     btnAddBanco.hidden = state.dias.length >= MAX_BANCO;
   }
 
   function renderResult() {
-    clearErrors();
     if (state.mode === 'jornada') {
       var r = calcJornada(state);
+      showErrors(r.errors || []);
+      Kit.show({ mode: 'jornada', r: r.status === 'ok' ? r : null, st: state });
       if (r.status === 'empty') {
-        resBox.innerHTML = '<h2 class="result-title">Resultado — Jornada</h2><p class="empty-msg">Informe entrada e saída (HH:MM) para calcular o tempo líquido do turno.</p>';
+        resBox.innerHTML = '<h2 class="ans-label">Resultado — Jornada</h2><p class="ans-note">Informe entrada e saída (HH:MM) para calcular o tempo líquido do turno.</p>';
         return;
       }
       if (r.status === 'error') {
-        showErrors(r.errors);
-        resBox.innerHTML = '<h2 class="result-title">Confira os horários</h2><p class="empty-msg">' + r.errors[0].msg + '</p>';
+        resBox.innerHTML = '<h2 class="ans-label">Confira os horários</h2><p class="ans-note">' + r.errors[0].msg + '</p>';
         return;
       }
       resBox.innerHTML =
-        '<h2 class="result-title">Resultado — Jornada</h2>' +
-        '<div class="result-main">' + fmtVerbose(r.liquido, false) + '</div>' +
-        '<ul class="result-list">' +
+        '<h2 class="ans-label">Resultado — Jornada</h2>' +
+        '<div class="ans" data-peek-value="Resultado">' + fmtVerbose(r.liquido, false) + '</div>' +
+        '<ul class="nums">' +
           '<li><span>Tempo bruto</span><strong>' + fmtVerbose(r.bruto, false) + ' (' + fmtHM(r.bruto, false) + ')</strong></li>' +
           '<li><span>Pausa informada</span><strong>' + (r.hasPausa ? fmtVerbose(r.pausa, false) : 'Nenhuma') + '</strong></li>' +
           '<li><span>Tempo líquido</span><strong>' + fmtVerbose(r.liquido, false) + ' (' + fmtDecHours(r.liquido) + ' decimais)</strong></li>' +
         '</ul>' +
-        '<div class="formula-box">Conta: (' + r.saida + (r.noturno ? ' +24h' : '') + ' − ' + r.entrada + ') = ' + fmtHM(r.bruto, false) + (r.hasPausa ? ' − ' + fmtHM(r.pausa, false) : '') + ' = ' + fmtHM(r.liquido, false) + '</div>' +
-        '<div class="limits-note">Cálculo informativo com os horários digitados. Não aplica tolerância, arredondamento, adicional noturno ou regras de folha. Confira com RH ou profissional responsável.</div>';
+        '<div class="eq">Conta: (' + r.saida + (r.noturno ? ' +24h' : '') + ' − ' + r.entrada + ') = ' + fmtHM(r.bruto, false) + (r.hasPausa ? ' − ' + fmtHM(r.pausa, false) : '') + ' = ' + fmtHM(r.liquido, false) + '</div>' +
+        '<p class="hint">Cálculo informativo com os horários digitados. Não aplica tolerância, arredondamento, adicional noturno ou regras de folha. Confira com RH ou profissional responsável.</p>';
     } else if (state.mode === 'somar') {
       var rs = calcSomar(state);
+      showErrors(rs.errors || []);
+      Kit.show({ mode: 'somar', r: rs.status === 'ok' ? rs : null, st: state });
       if (rs.status === 'empty') {
-        resBox.innerHTML = '<h2 class="result-title">Resultado — Somar/subtrair</h2><p class="empty-msg">Informe durações em HH:MM (ex.: 08:35) para somar ou subtrair períodos.</p>';
+        resBox.innerHTML = '<h2 class="ans-label">Resultado — Somar/subtrair</h2><p class="ans-note">Informe durações em HH:MM (ex.: 08:35) para somar ou subtrair períodos.</p>';
         return;
       }
       if (rs.status === 'error') {
-        showErrors(rs.errors);
-        resBox.innerHTML = '<h2 class="result-title">Confira as durações</h2><p class="empty-msg">' + rs.errors[0].msg + '</p>';
+        resBox.innerHTML = '<h2 class="ans-label">Confira as durações</h2><p class="ans-note">' + rs.errors[0].msg + '</p>';
         return;
       }
       resBox.innerHTML =
-        '<h2 class="result-title">Resultado — Soma de durações</h2>' +
-        '<div class="result-main">' + fmtVerbose(rs.total, rs.total < 0) + '</div>' +
-        '<ul class="result-list">' +
+        '<h2 class="ans-label">Resultado — Soma de durações</h2>' +
+        '<div class="ans" data-peek-value="Resultado">' + fmtVerbose(rs.total, rs.total < 0) + '</div>' +
+        '<ul class="nums">' +
           '<li><span>Formato HH:MM</span><strong>' + fmtHM(rs.total, false) + '</strong></li>' +
           '<li><span>Equivalente decimal (minutos ÷ 60)</span><strong>' + fmtDecHours(rs.total) + '</strong></li>' +
         '</ul>' +
-        '<div class="formula-box">Conta: ' + rs.terms.join(' ') + ' = ' + fmtHM(rs.total, false) + '</div>' +
-        '<div class="limits-note">Cálculo aritmético em minutos inteiros. Não confunda HH:MM com horas decimais (ex.: 16:40 ≈ 16,67 h, não 16,40 h).</div>';
+        '<div class="eq">Conta: ' + rs.terms.join(' ') + ' = ' + fmtHM(rs.total, false) + '</div>' +
+        '<p class="hint">Cálculo aritmético em minutos inteiros. Não confunda HH:MM com horas decimais (ex.: 16:40 ≈ 16,67 h, não 16,40 h).</p>';
     } else {
       var rb = calcBanco(state);
+      showErrors(rb.errors || []);
+      Kit.show({ mode: 'banco', r: rb.status === 'ok' ? rb : null });
       if (rb.status === 'empty') {
-        resBox.innerHTML = '<h2 class="result-title">Resultado — Banco de horas</h2><p class="empty-msg">Informe o saldo anterior (opcional) e as horas trabalhadas/previstas para conferir o saldo aritmético.</p>';
+        resBox.innerHTML = '<h2 class="ans-label">Resultado — Banco de horas</h2><p class="ans-note">Informe o saldo anterior (opcional) e as horas trabalhadas/previstas para conferir o saldo aritmético.</p>';
         return;
       }
       if (rb.status === 'error') {
-        showErrors(rb.errors);
-        resBox.innerHTML = '<h2 class="result-title">Confira os períodos</h2><p class="empty-msg">' + rb.errors[0].msg + '</p>';
+        resBox.innerHTML = '<h2 class="ans-label">Confira os períodos</h2><p class="ans-note">' + rb.errors[0].msg + '</p>';
         return;
       }
       var rows = '<li><span>Saldo anterior' + (rb.hasSaldoIni ? '' : ' (assumido 00:00)') + '</span><strong>' + fmtHM(rb.saldoIni, true) + '</strong></li>';
@@ -400,27 +336,25 @@
       rows += '<li><span>Saldo final calculado</span><strong>' + fmtHM(rb.saldoFinal, true) + ' (' + fmtVerbose(rb.saldoFinal, true) + ')</strong></li>';
       var expr = fmtHM(rb.saldoIni, true) + (rb.diffs.length ? ' ' + rb.diffs.map(function (d) { return fmtHM(d.diff, true); }).join(' ') : '') + ' = ' + fmtHM(rb.saldoFinal, true);
       resBox.innerHTML =
-        '<h2 class="result-title">Resultado — Banco de horas</h2>' +
-        '<div class="result-main">' + fmtHM(rb.saldoFinal, true) + '</div>' +
-        '<ul class="result-list">' + rows + '</ul>' +
-        '<div class="formula-box">Conta: ' + expr + '</div>' +
-        '<div class="limits-note">Estimativa aritmética com os dados informados; confira regras e registros aplicáveis com seu RH ou profissional responsável.</div>';
+        '<h2 class="ans-label">Resultado — Banco de horas</h2>' +
+        '<div class="ans" data-peek-value="Resultado">' + fmtHM(rb.saldoFinal, true) + '</div>' +
+        '<ul class="nums">' + rows + '</ul>' +
+        '<div class="eq">Conta: ' + expr + '</div>' +
+        '<p class="hint">Estimativa aritmética com os dados informados; confira regras e registros aplicáveis com seu RH ou profissional responsável.</p>';
     }
   }
 
   function setMode(m) {
-    if (!tabBtns[m]) m = 'jornada';
+    if (!secs[m]) m = 'jornada';
     state.mode = m;
+    if (modo.value !== m) modo.value = m;
     ['jornada', 'somar', 'banco'].forEach(function (k) {
-      tabBtns[k].setAttribute('aria-pressed', k === m ? 'true' : 'false');
       secs[k].hidden = k !== m;
     });
     renderResult();
   }
 
-  ['jornada', 'somar', 'banco'].forEach(function (k) {
-    tabBtns[k].addEventListener('click', function () { setMode(k); });
-  });
+  modo.addEventListener('change', function () { setMode(modo.value); });
 
   document.getElementById('j-entrada').addEventListener('input', function (e) { state.entrada = e.target.value; renderResult(); });
   document.getElementById('j-saida').addEventListener('input', function (e) { state.saida = e.target.value; renderResult(); });
