@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://hora.191-252-92-53.sslip.io/sitemap.xml
+Sitemap: https://ferramentasonline.site/hora/sitemap.xml
