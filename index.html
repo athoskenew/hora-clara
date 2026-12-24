@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Calculadora de Horas Trabalhadas e Banco de Horas | Hora Clara</title>
-  <meta name="description" content="Calcule jornada líquida com intervalo, some ou subtraia períodos e confira um saldo informativo de horas no navegador.">
+  <title>Calculadora de Horas Trabalhadas e Banco de Horas</title>
+  <meta name="description" content="Calcule horas líquidas da jornada, some ou subtraia durações e confira saldo aritmético informativo com valores digitados. Não aplica regras de folha.">
   <meta name="robots" content="index,follow">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
-  <meta property="og:title" content="Calculadora de Horas Trabalhadas e Banco de Horas | Hora Clara">
-  <meta property="og:description" content="Calcule jornada líquida com intervalo, some ou subtraia períodos e confira um saldo informativo de horas no navegador.">
+  <meta property="og:title" content="Calculadora de Horas Trabalhadas e Banco de Horas">
+  <meta property="og:description" content="Calcule horas líquidas da jornada, some ou subtraia durações e confira saldo aritmético informativo com valores digitados. Não aplica regras de folha.">
   <meta property="og:url" content="https://ferramentasonline.site/hora/">
   <link rel="canonical" href="https://ferramentasonline.site/hora/">
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FFFFFF">
@@ -20,7 +20,7 @@
   <script>(function(){var d=document.documentElement,m;try{m=localStorage.getItem('ct-theme')||localStorage.getItem('porcento-theme')||localStorage.getItem('recibo-theme')}catch(e){}if(m!=='light'&&m!=='dark'){m=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.dataset.ctThemeMode='auto'}else d.dataset.ctThemeMode=m;d.dataset.ctTheme=m})()</script>
   <link rel="stylesheet" href="/cetrel/tokens.css?v=2.0.0">
   <link rel="stylesheet" href="/kit.css?v=2.0.0">
-  <link rel="stylesheet" href="/hora/app.css?v=2.0.0">
+  <link rel="stylesheet" href="/hora/app.css?v=2.0.1">
   <script src="/cetrel/cetrel.js?v=2.0.0" defer></script>
   <script src="/kit.js?v=2.0.0" defer></script>
   <script src="/hora/visual.js?v=2.0.0" defer></script>
@@ -45,6 +45,38 @@
   <meta property="og:image:alt" content="Calculadora de Horas Trabalhadas e Banco de Horas — ferramenta online gratuita em ferramentasonline.site/hora/">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://ferramentasonline.site/hora/og-cover.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Como calcular as horas líquidas de uma jornada?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Subtraia a entrada da saída e desconte a pausa informada. Se o turno terminar no dia seguinte, marque essa opção; quando houver pausa, informe início e fim dentro do turno. O resultado é aritmético e não aplica tolerância, arredondamento, adicional noturno ou regras de folha."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Como a ferramenta calcula um saldo informativo de horas?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Informe, para cada período, as horas trabalhadas e as previstas; o app soma trabalhadas − previstas e adiciona o saldo anterior opcional. O resultado é apenas aritmético: não inclui datas, regras do acordo ou outros critérios de folha."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "O resultado vale como registro de ponto ou saldo oficial de banco de horas?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Não. A calculadora não registra ponto nem verifica contrato, acordo coletivo, tolerâncias, arredondamentos, adicionais ou regras aplicáveis ao vínculo. Confira os registros e as regras com RH ou profissional responsável antes de tomar uma decisão."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <a class="skip" href="#conteudo">Ir para o conteúdo</a>
@@ -92,6 +124,14 @@
 </section>
 <p class="foot-note">Os cálculos são feitos neste navegador e os horários digitados não são enviados pelo código da calculadora. O servidor ou provedor de hospedagem ainda pode registrar dados técnicos da requisição conforme sua política.</p>
 <section class="sec"><h2>Como funciona a conta</h2><p>Para calcular o tempo líquido de uma jornada, encontre a diferença entre saída e entrada e subtraia as pausas informadas. Para somar períodos, converta cada duração em minutos; para estimar um saldo, some as diferenças entre horas trabalhadas e previstas.</p></section><section class="sec no-print" id="guias" aria-labelledby="guias-t"><h2 id="guias-t">Guias práticos sobre cálculo de horas</h2><div class="guides"><a href="/hora/como-calcular-horas-trabalhadas-no-dia/"><strong>Como calcular horas trabalhadas no dia</strong><span>Diferença entre entrada e saída, pausa informada e turno noturno.</span></a><a href="/hora/como-calcular-intervalo-de-almoco-e-horas-liquidas/"><strong>Intervalo de almoço e horas líquidas</strong><span>Duração da pausa em minutos e diferença entre tempo bruto e líquido.</span></a><a href="/hora/como-somar-e-subtrair-horas-trabalhadas/"><strong>Como somar e subtrair horas trabalhadas</strong><span>Conversão em minutos e diferença entre HH:MM e horas decimais.</span></a><a href="/hora/como-calcular-banco-de-horas/"><strong>Como calcular banco de horas</strong><span>Saldo anterior, créditos e débitos diários em conta aritmética.</span></a></div></section>
+<section class="sec kc-faq no-print" id="faq" aria-labelledby="faq-t">
+  <h2 id="faq-t">Perguntas frequentes sobre horas trabalhadas e banco de horas</h2>
+  <div class="kc-faq-list">
+    <details><summary>Como calcular as horas líquidas de uma jornada?</summary><p>Subtraia a entrada da saída e desconte a pausa informada. Se o turno terminar no dia seguinte, marque essa opção; quando houver pausa, informe início e fim dentro do turno. O resultado é aritmético e não aplica tolerância, arredondamento, adicional noturno ou regras de folha.</p></details>
+    <details><summary>Como a ferramenta calcula um saldo informativo de horas?</summary><p>Informe, para cada período, as horas trabalhadas e as previstas; o app soma trabalhadas − previstas e adiciona o saldo anterior opcional. O resultado é apenas aritmético: não inclui datas, regras do acordo ou outros critérios de folha.</p></details>
+    <details><summary>O resultado vale como registro de ponto ou saldo oficial de banco de horas?</summary><p>Não. A calculadora não registra ponto nem verifica contrato, acordo coletivo, tolerâncias, arredondamentos, adicionais ou regras aplicáveis ao vínculo. Confira os registros e as regras com RH ou profissional responsável antes de tomar uma decisão.</p></details>
+  </div>
+</section>
 </main>
 <footer class="bottom no-print"><div class="wrap"><section aria-label="Mais ferramentas do dia a dia"><h2>Mais ferramentas do dia a dia</h2><nav class="more" aria-label="Ferramentas relacionadas"><a href="https://ferramentasonline.site/hora-extra/">Hora Extra Clara</a><a href="https://ferramentasonline.site/prazo/">Prazo Claro</a><a href="https://ferramentasonline.site/salario/">Salário Claro</a><a class="all" href="https://ferramentasonline.site/">Ver todas as ferramentas</a></nav></section><div class="fine"><span>Hora Clara — Cálculo informativo no navegador</span><nav aria-label="Links úteis"><a href="/hora/">Calculadora</a><a href="/hora/como-calcular-horas-trabalhadas-no-dia/">Horas no dia</a><a href="/hora/como-calcular-intervalo-de-almoco-e-horas-liquidas/">Intervalo de almoço</a><a href="/hora/como-somar-e-subtrair-horas-trabalhadas/">Somar e subtrair</a><a href="/hora/como-calcular-banco-de-horas/">Banco de horas</a></nav></div></div></footer>
 </body>
